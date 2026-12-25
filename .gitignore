@@ -1,0 +1,30 @@
+# Credentials and local configuration
+.env
+.env.*
+*.env
+*.cnf
+my.ini
+credentials*.json
+secrets.*
+*.pem
+*.key
+
+# Logs, temporary and backup files
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+*~
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local editor and tool settings
+.vscode/
+.claude/settings.local.json
+
+# .sql and .csv files are not ignored because the project needs them
