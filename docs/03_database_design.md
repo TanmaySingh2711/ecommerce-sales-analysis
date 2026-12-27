@@ -123,7 +123,7 @@ PK = primary key, FK = foreign key, UQ = unique. Example values are made up to s
 |---|---|---|---|---|---|
 | payment_id | INT UNSIGNED | No | PK | Unique ID of the payment record | 7001 |
 | order_id | INT UNSIGNED | No | FK → orders, UQ | Order this payment is for | 5001 |
-| payment_method | VARCHAR(20) | No | | UPI, Credit Card, Debit Card, Net Banking or Cash on Delivery | UPI |
+| payment_method | VARCHAR(20) | No | | UPI, Credit Card, Debit Card, Net Banking, Cash on Delivery or Unknown | UPI |
 | payment_status | VARCHAR(20) | No | | Pending, Completed, Failed or Refunded | Completed |
 | payment_date | DATETIME | Yes | | When the payment was completed. NULL if it never was | 2025-03-10 14:36:00 |
 | payment_amount | DECIMAL(10,2) | No | | Amount in the payment record, in INR | 2498.00 |
@@ -163,7 +163,7 @@ PK = primary key, FK = foreign key, UQ = unique. Example values are made up to s
 
 ## 3. Keys and Constraints
 
-The table script is [01_create_tables.sql](../sql/01_create_tables.sql). **Status:** run without errors in MySQL 8.0.46. The tables stay empty until the data is cleaned.
+The table script is [01_create_tables.sql](../sql/01_create_tables.sql). **Status:** run without errors in MySQL 8.0.46. The cleaned data was loaded later, see [05_data_cleaning.md](05_data_cleaning.md).
 
 ### Foreign keys
 
@@ -195,10 +195,16 @@ Every foreign key uses `ON DELETE RESTRICT` and `ON UPDATE RESTRICT`. MySQL refu
 | chk_order_items_quantity | quantity > 0 |
 | chk_order_items_unit_price | unit_price > 0 |
 | chk_order_items_discount_amount | discount_amount is between 0 and quantity × unit_price |
-| chk_payments_payment_method | UPI, Credit Card, Debit Card, Net Banking or Cash on Delivery |
+| chk_payments_payment_method | UPI, Credit Card, Debit Card, Net Banking, Cash on Delivery or Unknown |
 | chk_payments_payment_status | Pending, Completed, Failed or Refunded |
 | chk_payments_payment_amount | payment_amount >= 0 |
 | chk_payments_payment_date | Completed or Refunded payments must have a payment date. Pending or Failed payments must not |
+
+### Design change: `Unknown` payment method
+
+The first version of `chk_payments_payment_method` did not allow `Unknown`. Profiling the raw data showed 90 payments without a method. Guessing a method would be wrong, and the column does not allow NULL. Leaving these payments out would remove real payments.
+
+[06_update_payment_method_rule.sql](../sql/06_update_payment_method_rule.sql) therefore adds `Unknown` to the list. [01_create_tables.sql](../sql/01_create_tables.sql) keeps the original rule, so both scripts are needed to build the current design.
 
 ### Notes
 
