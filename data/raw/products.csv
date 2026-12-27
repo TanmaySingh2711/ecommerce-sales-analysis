@@ -1,0 +1,121 @@
+product_id,category_id,product_name,list_price
+1,1,Laptop 14 inch 16GB RAM,54999.00
+2,1,Smartphone 5G 128GB,18999.00
+3,1,Tablet 10 inch 64GB,15999.00
+4,1,Smart TV 43 inch,27999.00
+5,1,Wireless Earbuds,1799.00
+6,1,Bluetooth Speaker,2499.00
+7,1,Smart Watch,3499.00
+8,1,Power Bank 20000mAh,1599.00
+9,1,Wireless Mouse,699.00
+10,1,Mechanical Keyboard,2799.00
+11,1,USB-C Fast Charger 33W,999.00
+12,1,Webcam Full HD,1899.00
+13,1,External SSD 1TB,7499.00
+14,1,WiFi Router Dual Band,2199.00
+15,1,Noise Cancelling Headphones,5999.00
+16,2,Men Cotton T-Shirt,499.00
+17,2,Men Formal Shirt,1199.00
+18,2,Men Slim Fit Jeans,1599.00
+19,2,Women Printed Kurta,899.00
+20,2,Women Silk Saree,3499.00
+21,2,Women Denim Jacket,1999.00
+22,2,Unisex Hoodie,1299.00
+23,2,Running Shoes,2499.00
+24,2,Leather Sandals,1099.00
+25,2,Canvas Sneakers,1499.00
+26,2,Leather Belt,599.00
+27,2,Sunglasses,799.00
+28,2,Handbag,1799.00
+29,2,Winter Scarf,449.00
+30,2,Kids Party Dress,1149.00
+31,3,"Bedsheet, King Size",1299.00
+32,3,"Non-Stick Cookware Set, 5 Pieces",2999.00
+33,3,Pressure Cooker 5 Litre,1899.00
+34,3,Mixer Grinder 750W,3299.00
+35,3,Electric Kettle 1.5 Litre,999.00
+36,3,Air Fryer 4 Litre,4999.00
+37,3,Dinner Set 24 Pieces,2199.00
+38,3,Water Bottle 1 Litre,349.00
+39,3,LED Desk Lamp,799.00
+40,3,"Storage Boxes, Pack of 4",649.00
+41,3,"Cotton Curtains, Pack of 2",1099.00
+42,3,Wall Clock,599.00
+43,3,Memory Foam Pillow,899.00
+44,3,Vacuum Cleaner,6499.00
+45,3,Coffee Maker,3799.00
+46,4,Face Wash 150ml,249.00
+47,4,Sunscreen SPF 50,449.00
+48,4,Vitamin C Serum,599.00
+49,4,Shampoo 650ml,499.00
+50,4,Hair Conditioner 340ml,349.00
+51,4,Body Lotion 400ml,379.00
+52,4,Matte Lipstick,399.00
+53,4,Kajal,199.00
+54,4,Beard Trimmer,1299.00
+55,4,Hair Dryer,1499.00
+56,4,Electric Toothbrush,1199.00
+57,4,Perfume 100ml,899.00
+58,4,"Face Mask, Pack of 5",299.00
+59,4,Makeup Brush Set,749.00
+60,4,Aloe Vera Gel,229.00
+61,5,Basmati Rice 5kg,649.00
+62,5,Whole Wheat Flour 10kg,459.00
+63,5,Sunflower Oil 5 Litre,799.00
+64,5,Toor Dal 1kg,179.00
+65,5,Assam Tea 1kg,499.00
+66,5,Filter Coffee 500g,349.00
+67,5,Almonds 500g,549.00
+68,5,Cashews 500g,599.00
+69,5,Honey 1kg,399.00
+70,5,"Dark Chocolate, Pack of 3",299.00
+71,5,Breakfast Oats 1kg,199.00
+72,5,Peanut Butter 1kg,379.00
+73,5,Garam Masala 200g,149.00
+74,5,Cow Ghee 1 Litre,699.00
+75,5,Green Tea 100 Bags,329.00
+76,6,SQL Basics Workbook,499.00
+77,6,Python for Beginners,599.00
+78,6,Statistics Made Simple,549.00
+79,6,Personal Finance Guide,349.00
+80,6,Indian History Reader,449.00
+81,6,Mystery Novel,299.00
+82,6,Science Fiction Novel,349.00
+83,6,Short Story Collection,249.00
+84,6,Vegetarian Cookbook,599.00
+85,6,Yoga Handbook,399.00
+86,6,Kids Picture Book,199.00
+87,6,English Grammar Guide,379.00
+88,6,Aptitude Practice Book,429.00
+89,6,Travel Stories,329.00
+90,6,Daily Planner,299.00
+91,7,Yoga Mat 6mm,799.00
+92,7,Dumbbell Set 10kg,1499.00
+93,7,Resistance Bands Set,599.00
+94,7,Skipping Rope,249.00
+95,7,Cricket Bat,1899.00
+96,7,"Tennis Ball, Pack of 6",399.00
+97,7,Football Size 5,699.00
+98,7,Badminton Racket Pair,1199.00
+99,7,Gym Bag,999.00
+100,7,Exercise Cycle,11999.00
+101,7,Foam Roller,749.00
+102,7,Protein Shaker,299.00
+103,7,Cycling Helmet,1099.00
+104,7,Swimming Goggles,449.00
+105,7,Knee Support Pair,499.00
+106,8,Building Blocks 200 Pieces,999.00
+107,8,Remote Control Car,1499.00
+108,8,Wooden Puzzle,399.00
+109,8,Board Game Family Edition,899.00
+110,8,Soft Toy Bear,599.00
+111,8,Chess Set,499.00
+112,8,Art and Craft Kit,649.00
+113,8,Doll House,2499.00
+114,8,"Playing Cards, Pack of 2",199.00
+115,8,Science Experiment Kit,1199.00
+116,8,Toy Train Set,1799.00
+117,8,Kids Scooter,2299.00
+118,8,Colouring Set,349.00
+119,8,Magnetic Tiles,1599.00
+120,8,Bubble Machine,549.00

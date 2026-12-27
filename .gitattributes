@@ -1,0 +1,3 @@
+# Keep "\n" line endings in CSV files, because the MySQL import expects them.
+# Without this rule, git on Windows could change them to "\r\n".
+*.csv text eol=lf

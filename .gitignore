@@ -28,3 +28,9 @@ desktop.ini
 .claude/settings.local.json
 
 # .sql and .csv files are not ignored because the project needs them
+
+# Workbench model, kept only on the local computer
+docs/ecommerce_sales_model.mwb
+
+# Local copies of scripts that contain a personal folder path
+sql/local/
