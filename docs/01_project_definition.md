@@ -1,6 +1,6 @@
 # E-commerce Sales Analysis: Project Definition
 
-**Tool:** MySQL 8 | **Currency:** INR (₹) | **Status:** Data cleaned and loaded into the final tables. No analysis has been done yet.
+**Tool:** MySQL 8 | **Currency:** INR (₹) | **Status:** Data cleaned and loaded into the final tables. Questions 1 to 10 are answered in [06_analysis_results.md](06_analysis_results.md). Questions 11 to 15 are not answered yet.
 
 > The company in this project is fictional. It was created for a portfolio project and is not a real client or employer.
 

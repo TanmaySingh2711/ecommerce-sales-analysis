@@ -38,8 +38,6 @@ ecommerce-sales-analysis/
 ├── .claude/
 │   └── settings.json
 ├── data/
-│   ├── cleaned/
-│   │   └── .gitkeep
 │   └── raw/
 │       └── .gitkeep
 ├── docs/
