@@ -210,8 +210,16 @@ The first version of `chk_payments_payment_method` did not allow `Unknown`. Prof
 
 - MySQL always names a primary key `PRIMARY`, so primary keys have no custom name.
 - `AUTO_INCREMENT` creates an ID only when none is supplied. CSV files can still provide their own IDs.
-- InnoDB creates an index for a foreign key when a suitable one is missing. Here that applies to `products.category_id`, `orders.customer_id` and `order_items.product_id`. The unique constraints already cover `order_items.order_id` and `payments.order_id`. Other performance indexes will be considered later.
+- InnoDB creates an index for a foreign key when a suitable one is missing. Here that applies to `products.category_id`, `orders.customer_id` and `order_items.product_id`. The unique constraints already cover `order_items.order_id` and `payments.order_id`. One performance index was added later, see below.
 - The collation ignores upper and lower case, so the status checks would also accept `delivered`. Spelling and capital letters will be standardised during cleaning.
+
+### Performance index
+
+| Index | Columns | Reason |
+|---|---|---|
+| idx_orders_status_date | orders (order_status, order_date) | Revenue reports filter by status and date range |
+
+[18_index_performance.sql](../sql/18_index_performance.sql) creates it. In the test, a query for one month read 576 rows from `orders` instead of 10,000. The full test is in [08_reuse_and_performance.md](08_reuse_and_performance.md).
 
 ### Rules to test with queries
 
