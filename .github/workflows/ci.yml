@@ -11,15 +11,19 @@ permissions:
 
 jobs:
   python:
-    name: Python code and data generator
+    name: Python ${{ matrix.python }} code and data generator
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]  # the oldest supported version and a new one
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.14"
-      - run: python -m pip install -r requirements-dev.txt
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install --group dev
       - name: Check the code
         run: ruff check .
       - name: Run the tests
@@ -49,18 +53,18 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      # Runs sql/00 to sql/19. Fails on an SQL error, a FAIL, an UNEXPECTED or a missing check.
+      # Runs sql/01 to sql/13. Fails on an SQL error, a FAIL, an UNEXPECTED or a missing check.
       - name: Build the database and check every result
-        run: bash setup.sh
+        run: python scripts/setup_database.py
 
       # Proves that the step above can fail. One CSV row is removed, so the build must stop.
       - name: Check that wrong data is refused
         run: |
-          sed -i '$d' data/raw/orders.csv
-          if bash setup.sh --database wrong_data > output.txt 2>&1; then
+          sed -i '$d' data/orders.csv
+          if python scripts/setup_database.py --database wrong_data > output.txt 2>&1; then
             echo "The build accepted wrong data"
             cat output.txt
             exit 1
           fi
           cat output.txt
-          grep -q "04_verify_load.sql: 3 check(s) failed" output.txt
+          grep -q "03_verify_load.sql: 3 check(s) failed" output.txt

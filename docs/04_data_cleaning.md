@@ -2,7 +2,7 @@
 
 This document explains how the raw data was cleaned and moved into the final tables. The company is fictional and the data is synthetic.
 
-**Status:** Run and verified in MySQL 8.0.46 on 27 December 2026. All checks in script 09 passed.
+**Status:** Run and verified in MySQL 8.0.46 on 27 December 2026. All 74 checks in script 07 passed.
 
 ---
 
@@ -27,7 +27,7 @@ If the cleaning script meets a value it does not know, such as a new city or dat
 
 ## 2. Problems and Rules
 
-"Rows found" comes from profiling (script 05). "Rows changed" comes from `cleaning_log`. Profiling also ran 15 checks for other problems and found nothing unexpected.
+"Rows found" comes from profiling (script 04). "Rows changed" comes from `cleaning_log`. Profiling also ran 15 checks for other problems and found nothing unexpected.
 
 | Problem | Table | Rows found | Rule used | Rows changed | Reason |
 |---|---|---:|---|---|---|
@@ -130,9 +130,3 @@ These are real rows from `cleaning_log`. Square brackets make extra spaces visib
 | Lines with a missing product are left out | Revenue is slightly lower than the payments received. These orders do not match their payment amount |
 
 Pending and Failed payments have no payment date. This is correct, not a problem.
-
----
-
-## 6. How to Run Everything Again
-
-The full run order, with notes for each script, is in [08_reuse_and_performance.md](08_reuse_and_performance.md#5-how-to-run-the-full-project-again).

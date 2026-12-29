@@ -12,13 +12,13 @@ The store earned INR 46.73 million from 8,504 delivered orders over two years, a
 
 | KPI | Value | Source |
 |---|---:|---|
-| Total revenue | 46,731,004.20 | [Question 1](06_analysis_results.md) |
-| Delivered orders | 8,504 | [Question 1](06_analysis_results.md) |
-| Purchasing customers | 1,607 | [Question 1](06_analysis_results.md) |
-| Average order value | 5,495.18 | [Question 7](06_analysis_results.md) |
-| Repeat customer rate | 72.74% | [Question 13](07_advanced_analysis_results.md) |
-| Cancellation/return rate | 13.94% of all placed orders | [Question 8](06_analysis_results.md) |
-| Revenue growth, 2025 over 2024 | 16.19% | [Question 14](07_advanced_analysis_results.md) |
+| Total revenue | 46,731,004.20 | [Question 1](05_analysis_results.md) |
+| Delivered orders | 8,504 | [Question 1](05_analysis_results.md) |
+| Purchasing customers | 1,607 | [Question 1](05_analysis_results.md) |
+| Average order value | 5,495.18 | [Question 7](05_analysis_results.md) |
+| Repeat customer rate | 72.74% | [Question 13](05_analysis_results.md) |
+| Cancellation/return rate | 13.94% of all placed orders | [Question 8](05_analysis_results.md) |
+| Revenue growth, 2025 over 2024 | 16.19% | [Question 14](05_analysis_results.md) |
 
 ---
 
@@ -29,7 +29,7 @@ They are ordered by business importance.
 ### Insight 1: Revenue depends on repeat customers, and most of all on Champions
 
 - **Finding:** Repeat customers bring in almost all revenue, and a small group of Champions brings in a large part of it.
-- **Evidence:** 1,169 repeat customers (72.74% of purchasing customers) bring in 94.87% of revenue. The 268 Champions are 16.68% of customers and bring in 43.86%. Source: [questions 13 and 15](07_advanced_analysis_results.md).
+- **Evidence:** 1,169 repeat customers (72.74% of purchasing customers) bring in 94.87% of revenue. The 268 Champions are 16.68% of customers and bring in 43.86%. Source: [questions 13 and 15](05_analysis_results.md).
 - **Why it matters:** Losing a small number of these customers would affect revenue more than losing many one-time buyers.
 - **Recommendation:** Start a simple loyalty programme for Champions, for example early access to new products.
 - **Owner:** Marketing
@@ -39,7 +39,7 @@ They are ordered by business importance.
 ### Insight 2: Valuable customers have stopped buying
 
 - **Finding:** At Risk customers bought often in the past, but have not bought recently.
-- **Evidence:** 275 customers (17.11%) account for INR 9,248,051.70, or 19.79% of revenue. On average they placed 6.13 orders, spent 33,629.28 and last bought 226.44 days before the snapshot date. The average spend of all purchasing customers is 29,079.65. Sources: [question 15](07_advanced_analysis_results.md) and [question 10](06_analysis_results.md).
+- **Evidence:** 275 customers (17.11%) account for INR 9,248,051.70, or 19.79% of revenue. On average they placed 6.13 orders, spent 33,629.28 and last bought 226.44 days before the snapshot date. The average spend of all purchasing customers is 29,079.65. Sources: [question 15](05_analysis_results.md) and [question 10](05_analysis_results.md).
 - **Why it matters:** These customers already know the store and spent more than average.
 - **Recommendation:** Test a win-back offer on half of this group, starting with the highest spenders, and leave a similar half without the offer for comparison.
 - **Owner:** Marketing
@@ -49,7 +49,7 @@ They are ordered by business importance.
 ### Insight 3: Half of revenue comes from Electronics, and one laptop leads it
 
 - **Finding:** Electronics is the largest category, and it depends on one product.
-- **Evidence:** Electronics brings in 50.61% of revenue. Laptop 14 inch 16GB RAM alone brings in INR 10,011,630.45 from 193 units. That is 21.42% of all revenue and 42.33% of Electronics revenue. Sources: [questions 2 and 3](06_analysis_results.md) and [question 12](07_advanced_analysis_results.md).
+- **Evidence:** Electronics brings in 50.61% of revenue. Laptop 14 inch 16GB RAM alone brings in INR 10,011,630.45 from 193 units. That is 21.42% of all revenue and 42.33% of Electronics revenue. Sources: [questions 2 and 3](05_analysis_results.md) and [question 12](05_analysis_results.md).
 - **Why it matters:** If the laptop is out of stock, a large share of revenue is exposed.
 - **Recommendation:** Set a minimum stock level for the laptop and review it every week.
 - **Owner:** Product / Inventory
@@ -59,7 +59,7 @@ They are ordered by business importance.
 ### Insight 4: October and November bring in a quarter of revenue
 
 - **Finding:** Sales are concentrated in two months of the year.
-- **Evidence:** October and November of both years together bring in 25.05% of revenue, although they are only 4 of the 24 months (16.67%). November 2025 is the highest month, with 3,198,944.40. Source: [question 6](06_analysis_results.md).
+- **Evidence:** October and November of both years together bring in 25.05% of revenue, although they are only 4 of the 24 months (16.67%). November 2025 is the highest month, with 3,198,944.40. Source: [question 6](05_analysis_results.md).
 - **Why it matters:** Stock, delivery and support teams need to be ready before the peak starts.
 - **Recommendation:** Agree on a stock and staffing plan for October and November by the end of August.
 - **Owner:** Sales, together with Product / Inventory
@@ -69,7 +69,7 @@ They are ordered by business importance.
 ### Insight 5: Fashion has the highest cancellation/return rate
 
 - **Finding:** Orders that contain Fashion products are cancelled or returned more often than others, mainly because of returns.
-- **Evidence:** 18.17% of placed orders with Fashion products were cancelled or returned, compared with 13.94% of all orders. The return rate alone is 10.26%, compared with 5.92%. Source: [question 8](06_analysis_results.md).
+- **Evidence:** 18.17% of placed orders with Fashion products were cancelled or returned, compared with 13.94% of all orders. The return rate alone is 10.26%, compared with 5.92%. Source: [question 8](05_analysis_results.md).
 - **Why it matters:** Cancelled and returned orders bring in no revenue, and Fashion is the third-largest category.
 - **Recommendation:** Record a return reason for each product, starting with Fashion, before choosing a fix.
 - **Owner:** Product / Inventory
@@ -79,7 +79,7 @@ They are ordered by business importance.
 ### Insight 6: Three cities bring in half of revenue
 
 - **Finding:** Mumbai, Bengaluru and Delhi together bring in about half of revenue.
-- **Evidence:** They bring in 50.49% of revenue: Mumbai 18.08%, Bengaluru 16.35% and Delhi 16.06%. Revenue per customer is similar in the three cities, between 29,029.27 and 29,506.12. Source: [question 4](06_analysis_results.md).
+- **Evidence:** They bring in 50.49% of revenue: Mumbai 18.08%, Bengaluru 16.35% and Delhi 16.06%. Revenue per customer is similar in the three cities, between 29,029.27 and 29,506.12. Source: [question 4](05_analysis_results.md).
 - **Why it matters:** These cities lead mainly because they have more customers, not because each customer spends much more.
 - **Recommendation:** Run the next regional campaign in these three cities first, and compare the result with one smaller city.
 - **Owner:** Sales
@@ -139,5 +139,5 @@ Most numbers above are copied from the source documents. These are calculated fr
 | 16.67% of the months | 4 / 24 × 100 |
 | 50.49% in three cities | (8,447,516.85 + 7,642,085.70 + 7,506,005.65) / 46,731,004.20 × 100 |
 | About seven months | 226.44 days / 30.4 days per month = 7.4 |
-| 1,770 fixes in cleaning | All "fixed" rows in [05_data_cleaning.md](05_data_cleaning.md): customers 130, orders and signup dates 1,200, order items 120, payments 320 |
+| 1,770 fixes in cleaning | All "fixed" rows in [04_data_cleaning.md](04_data_cleaning.md): customers 130, orders and signup dates 1,200, order items 120, payments 320 |
 | 210 duplicates removed | 30 customers + 60 orders + 120 order items |

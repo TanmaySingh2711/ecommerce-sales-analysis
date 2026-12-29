@@ -1,5 +1,5 @@
 -- E-commerce Sales Analysis (fictional company)
--- 04_verify_load.sql: checks that the CSV files were loaded correctly.
+-- 03_verify_load.sql: checks that the CSV files were loaded correctly.
 -- Read-only: it contains only SELECT statements (and USE to pick the database).
 -- Run it after the load script. It returns 6 result tables.
 --

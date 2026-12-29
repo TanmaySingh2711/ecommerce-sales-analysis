@@ -2,6 +2,5 @@
 # Without this rule, git on Windows could change them to "\r\n".
 *.csv text eol=lf
 
-# Shell scripts need "\n" on Linux and macOS. Batch files need "\r\n" on Windows.
-*.sh text eol=lf
+# Batch files need "\r\n" on Windows
 *.bat text eol=crlf

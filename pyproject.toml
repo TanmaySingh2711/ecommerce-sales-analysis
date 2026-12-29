@@ -1,8 +1,12 @@
 # Settings for the development tools. The project itself is not a Python package.
 
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
 [tool.ruff]
+cache-dir = ".venv/.ruff_cache"
 line-length = 115
-target-version = "py312"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -13,4 +17,4 @@ force-single-line = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
-addopts = "--strict-markers"
+addopts = "-p no:cacheprovider"

@@ -57,7 +57,7 @@ Normalisation means organising data so that each fact is stored in the right pla
 
 ### Known limits of this structure
 
-- Foreign keys cannot force every order to have at least one item. A query in [09_verify_clean_data.sql](../sql/09_verify_clean_data.sql) checked this and found no order without items.
+- Foreign keys cannot force every order to have at least one item. A query in [07_verify_clean_data.sql](../sql/07_verify_clean_data.sql) checked this and found no order without items.
 - An order may have no payment record. Payment analysis must check for these orders so that they are not silently left out.
 - Only the current order status is stored, not its history. The database cannot show when an order was shipped, delivered or returned.
 
@@ -163,7 +163,7 @@ PK = primary key, FK = foreign key, UQ = unique. Example values are made up to s
 
 ## 3. Keys and Constraints
 
-The table script is [01_create_tables.sql](../sql/01_create_tables.sql). **Status:** run without errors in MySQL 8.0.46. The cleaned data was loaded later, see [05_data_cleaning.md](05_data_cleaning.md).
+The table script is [01_create_tables.sql](../sql/01_create_tables.sql). **Status:** run without errors in MySQL 8.0.46. The cleaned data was loaded later, see [04_data_cleaning.md](04_data_cleaning.md).
 
 ### Foreign keys
 
@@ -200,11 +200,9 @@ Every foreign key uses `ON DELETE RESTRICT` and `ON UPDATE RESTRICT`. MySQL refu
 | chk_payments_payment_amount | payment_amount >= 0 |
 | chk_payments_payment_date | Completed or Refunded payments must have a payment date. Pending or Failed payments must not |
 
-### Design change: `Unknown` payment method
+### Why `Unknown` is an allowed payment method
 
-The first version of `chk_payments_payment_method` did not allow `Unknown`. Profiling the raw data showed 90 payments without a method. Guessing a method would be wrong, and the column does not allow NULL. Leaving these payments out would remove real payments.
-
-[06_update_payment_method_rule.sql](../sql/06_update_payment_method_rule.sql) therefore adds `Unknown` to the list. [01_create_tables.sql](../sql/01_create_tables.sql) keeps the original rule, so both scripts are needed to build the current design.
+Profiling the raw data showed 90 payments without a method. Guessing a method would be wrong, and the column does not allow NULL. Leaving these payments out would remove real payments. `chk_payments_payment_method` therefore allows `Unknown`.
 
 ### Notes
 
@@ -219,11 +217,11 @@ The first version of `chk_payments_payment_method` did not allow `Unknown`. Prof
 |---|---|---|
 | idx_orders_status_date | orders (order_status, order_date) | Revenue reports filter by status and date range |
 
-[18_index_performance.sql](../sql/18_index_performance.sql) creates it. In the test, a query for one month read 576 rows from `orders` instead of 10,000. The full test is in [08_reuse_and_performance.md](08_reuse_and_performance.md).
+[12_index_performance.sql](../sql/12_index_performance.sql) creates it. In the test, a query for one month read 576 rows from `orders` instead of 10,000. The full test is in [06_reuse_and_performance.md](06_reuse_and_performance.md).
 
 ### Rules to test with queries
 
-A `CHECK` can only look at columns in the same row. It cannot look at other rows or tables, or use the current date. These rules were tested with queries during cleaning, see [09_verify_clean_data.sql](../sql/09_verify_clean_data.sql):
+A `CHECK` can only look at columns in the same row. It cannot look at other rows or tables, or use the current date. These rules were tested with queries during cleaning, see [07_verify_clean_data.sql](../sql/07_verify_clean_data.sql):
 
 1. An order date is not before the customer's signup date.
 2. A payment date is not before the order date.
@@ -244,15 +242,13 @@ Raw CSV files → staging tables (no strict constraints) → cleaning → final 
 1. **Data loading:** raw data went into separate staging tables that accept messy values.
 2. **Data cleaning:** the data was checked, corrected and moved into these final tables.
 
-The staging tables are not part of this script.
-
 ---
 
 ## 4. ER Diagram
 
 ### Workbench diagram
 
-![ER diagram of the ecommerce_sales database with 6 tables and 5 relationships](../images/er_diagram.png)
+![ER diagram of the ecommerce_sales database with 6 tables and 5 relationships](images/er_diagram.png)
 
 Workbench does not show `UNSIGNED` in the diagram.
 

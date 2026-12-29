@@ -4,7 +4,7 @@
 
 > The company is fictional and the data is synthetic.
 
-Scripts: [16_create_views.sql](../sql/16_create_views.sql), [17_create_sales_report_procedure.sql](../sql/17_create_sales_report_procedure.sql), [18_index_performance.sql](../sql/18_index_performance.sql) and [19_verify_reuse_and_performance.sql](../sql/19_verify_reuse_and_performance.sql).
+Scripts: [11_create_views_and_procedure.sql](../sql/11_create_views_and_procedure.sql), [12_index_performance.sql](../sql/12_index_performance.sql) and [13_verify_reuse_and_performance.sql](../sql/13_verify_reuse_and_performance.sql).
 
 ---
 
@@ -168,7 +168,7 @@ Test 1 reads 576 rows instead of 10,000, and MySQL chose the index without a hin
 
 ## 4. Verification
 
-[Script 19](../sql/19_verify_reuse_and_performance.sql) ran 32 checks. All passed.
+[Script 13](../sql/13_verify_reuse_and_performance.sql) ran 32 checks. All passed.
 
 | Area | Checks | What was proved |
 |---|---|---|
@@ -181,31 +181,3 @@ Test 1 reads 576 rows instead of 10,000, and MySQL chose the index without a hin
 | Privacy | 24 | No view has an email column |
 | Table data | 25 to 30 | Row counts of the 6 final tables are unchanged |
 | Index | 31 and 32 | The index is kept and visible, and no table has two identical indexes |
-
----
-
-## 5. How to Run the Full Project Again
-
-`setup.bat` or `setup.sh` runs all SQL scripts in this order with one command, see the [README](../README.md#how-to-run). To run them by hand, use MySQL Workbench:
-
-| Step | Script | Notes |
-|---|---|---|
-| 1 | `scripts/generate_data.py` | Only needed if the CSV files are missing |
-| 2 | `sql/00_create_database.sql` | |
-| 3 | `sql/01_create_tables.sql` | Once only |
-| 4 | `sql/02_create_staging_tables.sql` | |
-| 5 | Local copy of `sql/03_load_staging_data.sql` | See [04_data_loading.md](04_data_loading.md) |
-| 6 | `sql/04_verify_load.sql` | Its result 5 passes only while the final tables are empty |
-| 7 | `sql/05_profile_staging_data.sql` | Read-only |
-| 8 | `sql/06_update_payment_method_rule.sql` | Once only. It stops if `payments` has rows |
-| 9 | `sql/07_clean_data.sql` | |
-| 10 | `sql/08_load_final_tables.sql` | If it fails, run `ROLLBACK;` |
-| 11 | `sql/09_verify_clean_data.sql` | Every check should say PASS |
-| 12 | `sql/10_basic_analysis.sql` and `sql/11_intermediate_analysis.sql` | Questions 1 to 10 |
-| 13 | `sql/12_verify_analysis.sql` | Every check should say PASS |
-| 14 | `sql/13_advanced_sales_analysis.sql` and `sql/14_customer_analysis.sql` | Questions 11 to 15 |
-| 15 | `sql/15_verify_advanced_analysis.sql` | Every check should say PASS |
-| 16 | `sql/16_create_views.sql` | Safe to run again |
-| 17 | `sql/17_create_sales_report_procedure.sql` | Needs the views |
-| 18 | `sql/18_index_performance.sql` | One part at a time |
-| 19 | `sql/19_verify_reuse_and_performance.sql` | Every check should say PASS |

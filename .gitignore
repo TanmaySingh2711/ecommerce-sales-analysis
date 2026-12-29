@@ -1,42 +1,18 @@
-# Credentials and local configuration
-.env
-.env.*
-*.env
+# Passwords and private settings
+.env*
 *.cnf
-my.ini
-credentials*.json
-secrets.*
-*.pem
-*.key
-
-# Logs, temporary and backup files
-*.log
-*.tmp
-*.temp
-*.bak
-*.backup
-*.swp
-*~
-
-# Operating system files
-Thumbs.db
-desktop.ini
-.DS_Store
-
-# Local editor and tool settings
-.vscode/
 .claude/settings.local.json
 
-# .sql and .csv files are not ignored because the project needs them
+# Files that are kept only on the local computer
+docs/ecommerce_sales_model.mwb*
+sql/local_load.sql
 
-# Workbench model, kept only on the local computer
-docs/ecommerce_sales_model.mwb
-
-# Local copies of scripts that contain a personal folder path
-sql/local/
-
-# Python environment and tool caches
+# Python
 .venv/
 __pycache__/
-.pytest_cache/
-.ruff_cache/
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,13 +1,13 @@
 -- E-commerce Sales Analysis (fictional company, synthetic data)
--- 19_verify_reuse_and_performance.sql: checks the views, the procedure and the index.
+-- 13_verify_reuse_and_performance.sql: checks the views, the procedure and the index.
 -- Read-only. It returns 5 results: 1 table with 32 checks, then 2 results from each CALL.
 --
--- Fixed expected values come from scripts 09, 10, 11 and 14.
+-- Fixed expected values come from scripts 07, 08 and 09.
 -- Totals are compared before rounding.
 
 USE ecommerce_sales;
 
--- The decision from script 18: 'KEEP' or 'DROP'
+-- The decision from script 12: 'KEEP' or 'DROP'
 SET @index_decision = 'KEEP';
 
 WITH
@@ -63,7 +63,7 @@ checks AS (
     UNION ALL SELECT 9, 'vw_category_performance: rows', 8, (SELECT COUNT(*) FROM vw_category_performance)
     UNION ALL SELECT 10, 'vw_category_performance: revenue', 46731004.20,
         (SELECT SUM(revenue) FROM vw_category_performance)
-    -- 2698 = the affected orders of the 8 categories in script 11, added up only as a check
+    -- 2698 = the affected orders of the 8 categories in script 08, added up only as a check
     UNION ALL SELECT 11, 'vw_category_performance: cancelled or returned', 2698,
         (SELECT SUM(cancelled_or_returned_orders) FROM vw_category_performance)
 

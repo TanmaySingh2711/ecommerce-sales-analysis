@@ -1,4 +1,4 @@
-"""Build the whole database by running sql/00 to sql/19 in order.
+"""Build the whole database by running sql/01 to sql/13 in order.
 
 Every script runs through the mysql command line client. The setup stops when a
 script has an error, when a check shows FAIL or UNEXPECTED, or when a check is missing.
@@ -23,16 +23,16 @@ PROJECT_FOLDER = Path(__file__).resolve().parent.parent
 SQL_FOLDER = PROJECT_FOLDER / "sql"
 DEFAULT_DATABASE = "ecommerce_sales"
 PATH_PLACEHOLDER = "C:/path/to/ecommerce-sales-analysis"
-LOAD_SCRIPT = "03_load_staging_data.sql"
+SCRIPT_COUNT = 13
+LOAD_SCRIPT = "02_load_staging_data.sql"
 
 # How many checks each script must pass. A lower number means that a check did not run.
 EXPECTED_CHECKS = {
-    "04_verify_load.sql": 41,
-    "05_profile_staging_data.sql": 33,
-    "09_verify_clean_data.sql": 74,
-    "12_verify_analysis.sql": 17,
-    "15_verify_advanced_analysis.sql": 18,
-    "19_verify_reuse_and_performance.sql": 32,
+    "03_verify_load.sql": 41,
+    "04_profile_staging_data.sql": 33,
+    "07_verify_clean_data.sql": 74,
+    "10_verify_analysis.sql": 35,
+    "13_verify_reuse_and_performance.sql": 32,
 }
 
 
@@ -43,8 +43,8 @@ class SetupError(Exception):
 def find_scripts():
     scripts = sorted(SQL_FOLDER.glob("[0-9][0-9]_*.sql"))
     numbers = [int(script.name[:2]) for script in scripts]
-    if numbers != list(range(20)):
-        raise SetupError(f"Expected scripts 00 to 19 in {SQL_FOLDER}, found {numbers}")
+    if numbers != list(range(1, SCRIPT_COUNT + 1)):
+        raise SetupError(f"Expected scripts 01 to {SCRIPT_COUNT} in {SQL_FOLDER}, found {numbers}")
     return scripts
 
 
@@ -184,6 +184,8 @@ def main():
         total = build(mysql, options.database)
     except SetupError as error:
         sys.exit(f"\nSETUP FAILED\n{error}")
+    except KeyboardInterrupt:
+        sys.exit("\nSETUP CANCELLED. If a new database was created, delete it before you try again.")
     print(f"\nThe database {options.database} is ready. All {total} checks passed.")
 
 

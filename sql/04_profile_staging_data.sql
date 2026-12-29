@@ -1,5 +1,5 @@
 -- E-commerce Sales Analysis (fictional company)
--- 05_profile_staging_data.sql: looks for problems in the raw data before cleaning.
+-- 04_profile_staging_data.sql: looks for problems in the raw data before cleaning.
 -- Read-only: it contains only SELECT statements (and USE to pick the database).
 -- It returns 6 result tables.
 --

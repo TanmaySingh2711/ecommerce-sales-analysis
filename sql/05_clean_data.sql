@@ -1,15 +1,15 @@
 -- E-commerce Sales Analysis (fictional company)
--- 07_clean_data.sql: copies the staging data into working tables and cleans it there.
--- Run 05 and 06 first. Safe to run again: it rebuilds its own tables each time.
+-- 05_clean_data.sql: copies the staging data into working tables and cleans it there.
+-- Run 04_profile_staging_data.sql first. Safe to run again: it rebuilds its own tables each time.
 --
 -- The staging tables (stg_) are only read, never changed.
--- The final tables are not touched here. Script 08 fills them.
+-- The final tables are not touched here. Script 06 fills them.
 -- Only wrk_ tables, cleaning_log and rejected_order_items are dropped and rebuilt.
 --
 -- Pattern used in most steps: first write the change to cleaning_log, then make it.
 -- load_row_id links every change to the original row in staging.
 --
--- If a statement fails, stop and read the message. Do not run script 08.
+-- If a statement fails, stop and read the message. Do not run script 06.
 
 USE ecommerce_sales;
 
@@ -734,15 +734,15 @@ WHERE p.product_id IS NULL;
 -- Finish
 -- ===============================================================
 
--- Script 08 looks for this row, so it cannot load half-cleaned data
+-- Script 06 looks for this row, so it cannot load half-cleaned data
 INSERT INTO wrk_guard (guard_name, problem_count)
-VALUES ('Script 07 finished', 0);
+VALUES ('Cleaning finished', 0);
 
 SET SESSION sql_safe_updates = @old_safe_updates;
 
 -- Summary: what was changed, and how often
 SELECT
-    '07 CLEANING SUMMARY' AS result_table,
+    '05 CLEANING SUMMARY' AS result_table,
     table_name,
     problem,
     action,

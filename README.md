@@ -1,16 +1,16 @@
 # E-commerce Sales Analysis
 
-A MySQL project that cleans two years of online store data and shows what drives revenue, growth and repeat purchases.
+A MySQL project that cleans two years of online store data and shows which products, cities and customers bring in the revenue.
 
-> The store is fictional and the data is synthetic. A script in this repository generates it, so the results are not facts about a real market.
+> The store is fictional and the data is synthetic. A script in this repository creates it, so the results are not facts about a real market.
 
 ## Preview
 
-Customers grouped by how recently, how often and how much they buy:
+One of the results: customers grouped by how recently, how often and how much they buy.
 
-![Query result with 6 customer segments, their customers, average values and revenue share](images/result_rfm_segments.png)
+![Query result with 6 customer segments, their customers, average values and revenue share](docs/images/result_rfm_segments.png)
 
-More results are in [Screenshots](#screenshots).
+The best group, Champions, is about 17% of buyers but brings in about 44% of revenue. See [Screenshots](#screenshots) for more.
 
 ## Table of Contents
 
@@ -41,30 +41,32 @@ More results are in [Screenshots](#screenshots).
 
 ## Overview
 
-This project takes messy sales data from CSV files, loads it into MySQL, cleans it and answers 15 business questions with SQL.
+Raw sales data is rarely ready to use. This project shows the full path from messy CSV files to answers you can trust.
 
-You can use it to:
+It loads the files into MySQL, cleans them, and answers 15 business questions with SQL. Every change to the data is recorded, and separate scripts check the results.
 
-- rebuild the whole database from the included files
+With it, you can:
+
+- build the whole database with one command
 - see how each data problem was found and fixed
-- run the analysis queries and compare your results with the documented ones
-- get a sales report for any period with one procedure call
+- run the queries and compare your results with the documented ones
+- get a sales report for any period and category
 
-There is no app or website. You run the SQL scripts in MySQL Workbench and read the results there.
+There is no app or website. You run the SQL in MySQL Workbench and read the results there.
 
 ## Problem Statement
 
-The store records its customers, products, orders and payments. But the raw data has duplicates, mixed date formats, spelling differences and missing values. Totals taken directly from it would be wrong.
+The store keeps records of its customers, products, orders and payments. But the raw data has duplicate rows, mixed date formats, different spellings and missing values. Totals taken straight from it would be wrong.
 
-Even with clean data, the store has no clear view of which products, cities and customers matter most.
+The store also has no clear view of what matters most. Which products sell best? Which customers come back? Is revenue growing? This project cleans the data first and then answers those questions.
 
 ## Objectives
 
 - Clean the raw data and keep a record of every change.
 - Store the clean data in tables that reject invalid values.
-- Use one clear definition of revenue everywhere.
+- Use one definition of revenue everywhere.
 - Answer 15 questions about sales, products and customers.
-- Check the results with separate queries.
+- Check the answers with separate queries.
 
 ## Key Features
 
@@ -76,8 +78,8 @@ Even with clean data, the store has no clear view of which products, cities and 
 - **Customer segments:** puts each buyer in one of 6 groups.
 - **Reusable views:** 5 views for sales, months, categories, products and customers.
 - **Sales report procedure:** returns a summary and the top 5 products for a chosen period.
-- **Verification scripts:** compare the results with expected values and show PASS or FAIL.
-- **One-command setup:** builds the whole database and stops if any check fails.
+- **Check scripts:** compare the results with expected values and show whether each check passed.
+- **One-command setup:** builds the whole database and stops if a check fails.
 
 ## Tech Stack
 
@@ -89,7 +91,7 @@ Even with clean data, the store has no clear view of which products, cities and 
 | pytest and ruff | Testing and checking the Python code |
 | GitHub Actions | Building and checking the project after every push to `main` |
 
-The SQL includes joins, subqueries, CTEs, window functions, transactions, constraints, views, a stored procedure and an index test.
+The SQL uses joins, subqueries, CTEs, window functions, transactions, constraints, views, a stored procedure and an index.
 
 ## How It Works
 
@@ -118,7 +120,7 @@ Revenue is always `quantity * unit_price - discount_amount`, for **delivered ord
 
 ## Database Design
 
-![ER diagram with 6 tables: customers, orders, payments, order_items, products and categories](images/er_diagram.png)
+![ER diagram with 6 tables: customers, orders, payments, order_items, products and categories](docs/images/er_diagram.png)
 
 | Table | One row is | Rows after cleaning |
 |---|---|---:|
@@ -129,29 +131,26 @@ Revenue is always `quantity * unit_price - discount_amount`, for **delivered ord
 | `order_items` | One product in an order | 21,110 |
 | `payments` | One payment for an order | 9,800 |
 
-See [database design](docs/03_database_design.md) for all columns, keys and rules.
+See [database design](docs/02_database_design.md) for all columns, keys and rules.
 
 ## Project Structure
 
 ```text
 ecommerce-sales-analysis/
-├── data/raw/                  6 raw CSV files
-├── docs/                      Design, cleaning rules, results and insights
-├── images/                    ER diagram and result screenshots
+├── data/                      6 raw CSV files
+├── docs/                      Design, cleaning rules, results, insights and images
 ├── scripts/
 │   ├── generate_data.py       Creates the CSV files
 │   └── setup_database.py      Runs all SQL scripts and reads their checks
 ├── sql/
-│   ├── 00 to 02               Create the database and tables
-│   ├── 03 to 05               Load and inspect the raw data
-│   ├── 06 to 09               Clean, store and check the data
-│   ├── 10 to 15               Answer and check the 15 questions
-│   └── 16 to 19               Views, procedure, index test and final checks
+│   ├── 01 to 04               Create the tables, load and inspect the raw data
+│   ├── 05 to 07               Clean, store and check the data
+│   ├── 08 to 10               Answer and check the 15 questions
+│   └── 11 to 13               Views, procedure, index test and final checks
 ├── tests/                     Tests for the two Python scripts
 ├── .github/workflows/ci.yml   Automatic checks on GitHub
-├── setup.bat, setup.sh        Start the setup on Windows, or on Linux and macOS
-├── pyproject.toml             Settings for ruff and pytest
-├── requirements-dev.txt       Tools for development
+├── setup.bat                  Starts the setup on Windows
+├── pyproject.toml             Tools for development and their settings
 ├── LICENSE
 ├── CLAUDE.md                  Rules for the AI assistant used in this project
 └── README.md
@@ -159,101 +158,106 @@ ecommerce-sales-analysis/
 
 ## Requirements
 
-- MySQL Server 8.0 (tested with 8.0.46)
-- MySQL Workbench 8.0, to run the queries and see the results
-- A MySQL user who can create databases and change `local_infile`
-- Python 3.9 or newer, for the one-command setup and the data generator
-
-No Python packages are needed to use the project.
+- **MySQL Server 8.0.** Tested with 8.0.46.
+- **MySQL Workbench 8.0**, to run the queries and see the results.
+- **Python 3.10 or newer**, for the one-command setup and the data generator. No Python packages are needed.
+- **A MySQL user** who can create databases and change the `local_infile` setting, such as `root` on your own computer.
 
 ## Installation
 
-1. Download this repository with the **Code** button on GitHub, or clone it with git.
-2. Install MySQL Server and MySQL Workbench if you do not have them. The [setup guide](docs/02_environment_setup.md) can help.
-3. Open Workbench and connect to your local MySQL server.
+These steps are for the author and for people with written permission. See [License](#license).
 
-The CSV files are already included. To create them again, run this from the project folder:
+1. On GitHub, click **Code**, then **Download ZIP**. Extract the files.
+2. Install MySQL Server and MySQL Workbench if you do not have them. The [loading guide](docs/03_data_loading.md#3-set-up-mysql-and-load-the-files) can help.
+3. Make sure that the MySQL server is running.
 
-```bash
-python scripts/generate_data.py
-```
-
-This replaces the files in `data/raw/`.
+The CSV files are already included, so you do not need to create them.
 
 ## Configuration
 
-The project has no `.env` file and stores no passwords. You enter your MySQL password only in Workbench.
+The one-command setup needs no configuration file. It connects to `127.0.0.1`, port `3306`, as the user `root`. You can change this with options:
 
-The one-command setup needs no configuration. If you run the scripts by hand in Workbench, set two things before you load the data:
+| Option | What it sets | Default |
+|---|---|---|
+| `--host` | Address of the MySQL server | `127.0.0.1` |
+| `--port` | Port of the MySQL server | `3306` |
+| `--user` | MySQL user name | `root` |
+| `--database` | Name of the new database | `ecommerce_sales` |
+| `--mysql` | Location of the `mysql` program, if it is not found | Found automatically |
 
-1. **File path.** Copy `sql/03_load_staging_data.sql` into a new folder named `sql/local/`. In your copy, replace every `C:/path/to/` with the location of your project folder. Use forward slashes. Git ignores `sql/local/`, so your path stays private.
-
-2. **Permission to load local files.** Run this in Workbench:
-
-   ```sql
-   SET GLOBAL local_infile = 1;
-   ```
-
-   Then edit your Workbench connection, open the **Advanced** tab, add `OPT_LOCAL_INFILE=1` to the **Others** box and reconnect.
-
-After loading the data, switch the setting off again:
-
-```sql
-SET GLOBAL local_infile = 0;
-```
+**Password:** the setup asks for it when it starts and never saves it. For automatic runs, you can put it in the `MYSQL_PWD` environment variable instead. Do not write it in a project file.
 
 ## How to Run
 
 ### Option 1: one command
 
-Run this from the project folder.
+Open a terminal in the project folder.
 
-Windows:
+On Windows:
 
-```bat
-setup.bat
+```powershell
+.\setup.bat
 ```
 
-Linux or macOS:
+On Linux or macOS:
 
 ```bash
-bash setup.sh
+python3 scripts/setup_database.py
 ```
 
-It asks for your MySQL password and does not save it. Then it runs all 20 scripts, reads the 215 checks and stops at the first problem.
+Enter your MySQL password when it asks. The setup then runs all 13 SQL scripts and reads their 215 checks. If a script or a check fails, it stops and tells you where.
 
-It never changes an existing database. If `ecommerce_sales` is already there, build a second copy under another name:
+When it is finished, you see:
 
-```bat
-setup.bat --database ecommerce_copy
+```text
+The database ecommerce_sales is ready. All 215 checks passed.
 ```
 
-Use `--help` to see the options for the server, port and user.
+The setup never changes an existing database. If `ecommerce_sales` already exists, choose another name:
+
+```powershell
+.\setup.bat --database ecommerce_copy
+```
 
 ### Option 2: step by step in Workbench
 
-Open each script with **File > Open SQL Script** and press **Ctrl+Shift+Enter**. Run them in this order on a new database.
+Use this if you want to see the result of every script.
+
+**First, prepare the import:**
+
+1. Copy `sql/02_load_staging_data.sql` to `sql/local_load.sql`. In the copy, replace every `C:/path/to/` with the location of your project folder. Use forward slashes. Git ignores this copy, so your path stays private.
+2. Edit your Workbench connection. In the **Advanced** tab, add `OPT_LOCAL_INFILE=1` to the **Others** box and reconnect.
+3. Run `SET GLOBAL local_infile = 1;` so that MySQL accepts local files.
+
+**Then run the scripts in this order.** Open each one with **File > Open SQL Script** and press **Ctrl+Shift+Enter**.
 
 | Step | Scripts | What happens |
 |---:|---|---|
-| 1 | `00`, `01`, `02` | Creates the database and tables. |
-| 2 | Your copy of `03` | Loads the CSV files. |
-| 3 | `04`, `05` | Checks the load and lists the data problems. |
-| 4 | `06`, `07`, `08`, `09` | Cleans the data, fills the final tables and checks them. |
-| 5 | `10` to `15` | Answers the questions and checks the answers. |
-| 6 | `16`, `17` | Creates the views and the procedure. |
-| 7 | `18` | Tests the index. **Run one part at a time, from A to E.** |
-| 8 | `19` | Runs the final checks. Every check should show PASS. |
+| 1 | `01` | Creates the database and its tables. Run it only once. |
+| 2 | `local_load.sql` | Loads the CSV files. |
+| 3 | `03`, `04` | Checks the load and lists the data problems. |
+| 4 | `05`, `06`, `07` | Cleans the data, fills the final tables and checks them. |
+| 5 | `08`, `09`, `10` | Answers the questions and checks the answers. |
+| 6 | `11` | Creates the views and the sales report procedure. |
+| 7 | `12` | Tests the index. **Run one part at a time, from A to E.** |
+| 8 | `13` | Runs the final checks. |
 
 Good to know:
 
-- Run scripts `01` and `06` only once.
-- Script `04` expects empty final tables, so run it before script `08`.
-- If script `08` fails, run `ROLLBACK;` in the same tab.
+- After step 2, run `SET GLOBAL local_infile = 0;` to switch local files off again.
+- Every check should show `PASS`. In script `04` it shows `OK`.
+- Script `03` expects empty final tables, so run it before script `06`.
+- If script `06` fails, run `ROLLBACK;` in the same tab.
 
-If the CSV files do not load, see [troubleshooting](docs/04_data_loading.md#7-troubleshooting).
+If the CSV files do not load, see [troubleshooting](docs/03_data_loading.md#7-troubleshooting).
 
 ## Usage
+
+Open a new SQL tab in Workbench and choose the database:
+
+```sql
+USE ecommerce_sales;
+```
 
 **Get a sales report.** Give a start date, an end date and a category. Use `NULL` for all categories.
 
@@ -289,25 +293,28 @@ ORDER BY revenue DESC;
 
 ## Business Questions
 
-| No. | Question | Script |
-|---:|---|---|
-| 1 | Total revenue, orders and purchasing customers | [10](sql/10_basic_analysis.sql) |
-| 2 | Revenue by category | [10](sql/10_basic_analysis.sql) |
-| 3 | Top 10 products by revenue | [10](sql/10_basic_analysis.sql) |
-| 4 | Revenue by city | [10](sql/10_basic_analysis.sql) |
-| 5 | Orders and revenue by payment method | [10](sql/10_basic_analysis.sql) |
-| 6 | Monthly revenue and order count | [11](sql/11_intermediate_analysis.sql) |
-| 7 | Average order value, overall and by month | [11](sql/11_intermediate_analysis.sql) |
-| 8 | Cancellation and return rate | [11](sql/11_intermediate_analysis.sql) |
-| 9 | Products that were never sold | [11](sql/11_intermediate_analysis.sql) |
-| 10 | Customers who spend more than average | [11](sql/11_intermediate_analysis.sql) |
-| 11 | Month-over-month revenue growth | [13](sql/13_advanced_sales_analysis.sql) |
-| 12 | Top 3 products in each category | [13](sql/13_advanced_sales_analysis.sql) |
-| 13 | Repeat customers and their share of revenue | [14](sql/14_customer_analysis.sql) |
-| 14 | Cumulative revenue by month | [13](sql/13_advanced_sales_analysis.sql) |
-| 15 | Customer segments | [14](sql/14_customer_analysis.sql) |
+**Sales, products and orders**, answered in [08_sales_analysis.sql](sql/08_sales_analysis.sql):
 
-The answers are in [results for questions 1 to 10](docs/06_analysis_results.md) and [results for questions 11 to 15](docs/07_advanced_analysis_results.md).
+1. What are the total revenue, orders and purchasing customers?
+2. Which categories bring in the most revenue?
+3. Which 10 products bring in the most revenue?
+4. Which cities bring in the most revenue?
+5. How are orders and revenue split by payment method?
+6. How do revenue and orders change each month?
+7. What is the average order value, overall and by month?
+8. How many orders are cancelled or returned?
+9. Which products were never sold?
+10. Which customers spend more than average?
+
+**Growth, ranking and customers**, answered in [09_advanced_analysis.sql](sql/09_advanced_analysis.sql):
+
+11. How much does revenue grow from month to month?
+12. What are the top 3 products in each category?
+13. How many customers buy again, and how much revenue do they bring in?
+14. How does total revenue add up over time?
+15. Which groups of customers are there?
+
+All answers are in the [analysis results](docs/05_analysis_results.md).
 
 ## Customer Segmentation
 
@@ -338,7 +345,13 @@ The script adds 18 types of problems on purpose, so there is something to clean.
 - removed 210 duplicate rows
 - rejected 40 order lines because their product does not exist
 
-Values that could not be known, such as a missing city, are stored as `Unknown`. See [data cleaning](docs/05_data_cleaning.md) for every rule.
+Values that could not be known, such as a missing city, are stored as `Unknown`. See [data cleaning](docs/04_data_cleaning.md) for every rule.
+
+To create the CSV files again, run this from the project folder. It replaces the files in `data/` with identical ones:
+
+```bash
+python scripts/generate_data.py
+```
 
 ## Results
 
@@ -361,25 +374,25 @@ Main findings:
 
 **Index test:** for a query on one month, an index cut the rows read from `orders` from 10,000 to 576. The dataset is small, so this saved only about 3 ms. The query over all 24 months did not get faster.
 
-See [insights and recommendations](docs/09_insights_and_recommendations.md) for what the store could do next.
+See [insights and recommendations](docs/07_insights_and_recommendations.md) for what the store could do next.
 
 ## Screenshots
 
 **Monthly growth:** revenue for all 24 months, compared with the previous month and the same month last year.
 
-![Query result with monthly revenue, month-over-month growth and year-over-year growth for 24 months](images/result_monthly_growth.png)
+![Query result with monthly revenue, month-over-month growth and year-over-year growth for 24 months](docs/images/result_monthly_growth.png)
 
 **Top products:** the 3 best products by revenue in each category. The name cut off in the image is `Non-Stick Cookware Set, 5 Pieces`.
 
-![Query result with the top 3 products by revenue in each of the 8 categories](images/result_top_products.png)
+![Query result with the top 3 products by revenue in each of the 8 categories](docs/images/result_top_products.png)
 
 **Sales report:** the procedure call for November 2025 and its summary.
 
-![Call of sp_sales_report for November 2025 and its summary with orders, customers, units and revenue](images/result_sales_report_procedure.png)
+![Call of sp_sales_report for November 2025 and its summary with orders, customers, units and revenue](docs/images/result_sales_report_procedure.png)
 
-**Index in use:** MySQL reads 576 rows through the index. This is a later run, so its times differ slightly from the [recorded test](docs/08_reuse_and_performance.md#3-index-test).
+**Index in use:** MySQL reads 576 rows through the index. This is a later run, so its times differ slightly from the [recorded test](docs/06_reuse_and_performance.md#3-index-test).
 
-![EXPLAIN ANALYZE text that shows an index range scan reading 576 rows from orders](images/result_index_explain.png)
+![EXPLAIN ANALYZE text that shows an index range scan reading 576 rows from orders](docs/images/result_index_explain.png)
 
 ## Limitations
 
@@ -388,6 +401,7 @@ See [insights and recommendations](docs/09_insights_and_recommendations.md) for 
 - December 2025 looks lower than it should, because some late orders were not delivered yet.
 - The 40 rejected order lines lower revenue by INR 129,617.15.
 - The segment rules are a choice. Other rules would move customers between groups.
+- The setup needs a MySQL server on which it can turn on `local_infile`.
 - The verification scripts contain expected values for this dataset. If you change the generator settings, update them too.
 
 ## Documentation
@@ -395,21 +409,20 @@ See [insights and recommendations](docs/09_insights_and_recommendations.md) for 
 | Document | What is in it |
 |---|---|
 | [Project definition](docs/01_project_definition.md) | Questions, scope and formulas |
-| [Environment setup](docs/02_environment_setup.md) | MySQL setup and common errors |
-| [Database design](docs/03_database_design.md) | Tables, keys and rules |
-| [Data loading](docs/04_data_loading.md) | Data generation and CSV import |
-| [Data cleaning](docs/05_data_cleaning.md) | Problems, fixes and examples |
-| [Analysis results](docs/06_analysis_results.md) | Questions 1 to 10 |
-| [Advanced analysis results](docs/07_advanced_analysis_results.md) | Questions 11 to 15 |
-| [Reuse and performance](docs/08_reuse_and_performance.md) | Views, procedure and index test |
-| [Insights and recommendations](docs/09_insights_and_recommendations.md) | Findings and suggested actions |
+| [Database design](docs/02_database_design.md) | Tables, keys and rules |
+| [Data loading](docs/03_data_loading.md) | Data generation, MySQL setup, CSV import and common errors |
+| [Data cleaning](docs/04_data_cleaning.md) | Problems, fixes and examples |
+| [Analysis results](docs/05_analysis_results.md) | Answers to all 15 questions |
+| [Reuse and performance](docs/06_reuse_and_performance.md) | Views, procedure and index test |
+| [Insights and recommendations](docs/07_insights_and_recommendations.md) | Findings and suggested actions |
 
 ## Tests
 
-Install the tools and run the same Python checks as GitHub:
+Install the two tools and run the same Python checks as GitHub:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install --upgrade pip
+python -m pip install --group dev
 ruff check .
 python -m pytest
 ```
@@ -420,17 +433,22 @@ On GitHub, a second job builds the whole database on a new MySQL 8.0 server. It 
 
 ## Contributing
 
-1. Fork the repository.
-2. Create a branch for your change.
-3. Make the change and run the tests. If you changed the SQL, build a copy of the database too.
-4. Commit your work with a short, clear message.
-5. Open a pull request and explain what you changed.
+Found a mistake or have an idea? [Open an issue](https://github.com/TanmaySingh2711/ecommerce-sales-analysis/issues) and describe it.
 
-Please do not commit passwords or personal file paths.
+Please ask for permission before you work on a change, because the project is not open source. Once you have it:
+
+1. Fork the repository and create a branch.
+2. Make your change and run the tests.
+3. Commit it with a short, clear message.
+4. Open a pull request and explain what you changed.
+
+Never commit passwords or personal file paths.
 
 ## License
 
-This project uses the [MIT License](LICENSE).
+Copyright (c) 2026 Tanmay Singh. All rights reserved.
+
+You may view this project on GitHub, but you may not use, copy, change or share it without written permission. See [LICENSE](LICENSE).
 
 ## Author
 

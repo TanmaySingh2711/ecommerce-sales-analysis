@@ -1,6 +1,6 @@
 -- E-commerce Sales Analysis (fictional company)
--- 08_load_final_tables.sql: moves the cleaned data into the 6 final tables.
--- Run 07_clean_data.sql first. Safe to run again.
+-- 06_load_final_tables.sql: moves the cleaned data into the 6 final tables.
+-- Run 05_clean_data.sql first. Safe to run again.
 --
 -- Everything happens in one transaction: either all tables load, or none do.
 -- IF ANY STATEMENT FAILS: run  ROLLBACK;  in the same Workbench tab.
@@ -10,11 +10,11 @@
 
 USE ecommerce_sales;
 
--- Stop here if script 07 did not finish. The CHECK on wrk_guard accepts only 0.
+-- Stop here if script 05 did not finish. The CHECK on wrk_guard accepts only 0.
 INSERT INTO wrk_guard (guard_name, problem_count)
-SELECT 'Script 07 did not finish', IF(COUNT(*) > 0, 0, 1)
+SELECT 'Cleaning did not finish', IF(COUNT(*) > 0, 0, 1)
 FROM wrk_guard
-WHERE guard_name = 'Script 07 finished';
+WHERE guard_name = 'Cleaning finished';
 
 -- The DELETE statements below have no WHERE clause, so safe update mode must be off
 SET @old_safe_updates = @@SESSION.sql_safe_updates;
@@ -69,9 +69,9 @@ COMMIT;
 SET SESSION sql_safe_updates = @old_safe_updates;
 
 -- 4. Show the result
-SELECT '08 LOADED ROWS' AS result_table, 'customers' AS final_table, COUNT(*) AS loaded_rows FROM customers
-UNION ALL SELECT '08 LOADED ROWS', 'categories', COUNT(*) FROM categories
-UNION ALL SELECT '08 LOADED ROWS', 'products', COUNT(*) FROM products
-UNION ALL SELECT '08 LOADED ROWS', 'orders', COUNT(*) FROM orders
-UNION ALL SELECT '08 LOADED ROWS', 'order_items', COUNT(*) FROM order_items
-UNION ALL SELECT '08 LOADED ROWS', 'payments', COUNT(*) FROM payments;
+SELECT '06 LOADED ROWS' AS result_table, 'customers' AS final_table, COUNT(*) AS loaded_rows FROM customers
+UNION ALL SELECT '06 LOADED ROWS', 'categories', COUNT(*) FROM categories
+UNION ALL SELECT '06 LOADED ROWS', 'products', COUNT(*) FROM products
+UNION ALL SELECT '06 LOADED ROWS', 'orders', COUNT(*) FROM orders
+UNION ALL SELECT '06 LOADED ROWS', 'order_items', COUNT(*) FROM order_items
+UNION ALL SELECT '06 LOADED ROWS', 'payments', COUNT(*) FROM payments;

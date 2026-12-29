@@ -1,7 +1,7 @@
 -- E-commerce Sales Analysis (fictional company)
--- 09_verify_clean_data.sql: proves that the cleaned data is correct and complete.
+-- 07_verify_clean_data.sql: proves that the cleaned data is correct and complete.
 -- Read-only: it contains only SELECT statements (and USE to pick the database).
--- Run it after 08_load_final_tables.sql. It returns 9 result tables.
+-- Run it after 06_load_final_tables.sql. It returns 9 result tables.
 --
 -- utf8mb4_0900_bin compares text exactly, including capital letters.
 
@@ -180,7 +180,7 @@ ORDER BY check_no;
 
 -- ---------------------------------------------------------------
 -- Result 5: rules that a CHECK constraint cannot enforce
--- Rules 1 to 7 are listed in docs/03_database_design.md.
+-- Rules 1 to 7 are listed in docs/02_database_design.md.
 -- Rule 5 is split into three parts:
 --   5a. orders that were not repaired and have no rejected line: independent proof
 --   5b. orders with a repaired line: they match by design, because the repair used
@@ -345,7 +345,7 @@ FROM delivered;
 
 -- ---------------------------------------------------------------
 -- Result 8: the staging tables have not changed since the data was loaded
--- Expected values come from 04_verify_load.sql.
+-- Expected values come from 03_verify_load.sql.
 -- ---------------------------------------------------------------
 WITH staging_checks AS (
     SELECT 1 AS check_no, 'stg_customers rows' AS item_checked, 2030.00 AS expected, (SELECT COUNT(*) FROM stg_customers) AS found

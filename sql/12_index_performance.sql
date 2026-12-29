@@ -1,5 +1,5 @@
 -- E-commerce Sales Analysis (fictional company, synthetic data)
--- 18_index_performance.sql: tests whether one index helps.
+-- 12_index_performance.sql: tests whether one index helps.
 -- RUN IT ONE PART AT A TIME, in the order A, B, C, D, E. The order matters.
 --   Select all lines of one part, then press Ctrl+Shift+Enter.
 -- No table data is changed. ANALYZE TABLE only refreshes the row estimates.
@@ -322,6 +322,6 @@ WHERE TABLE_SCHEMA = 'ecommerce_sales'
 --   fewer rows from orders than in Part B. Small time differences are not a reason.
 -- To keep it, do nothing.
 -- To drop it, run the next line without the two dashes, and set @index_decision
---   to 'DROP' in script 19.
+--   to 'DROP' in script 13.
 -- DROP INDEX idx_orders_status_date ON orders;
 -- ===============================================================

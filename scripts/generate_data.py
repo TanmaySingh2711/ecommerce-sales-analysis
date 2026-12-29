@@ -5,7 +5,7 @@ The company, customers and sales are all made up.
 What the script does:
 1. Builds clean base data and checks it against the rules in 01_create_tables.sql.
 2. Adds a small, exact number of data problems for the cleaning step.
-3. Writes 6 CSV files to data/raw/.
+3. Writes 6 CSV files to data/.
 4. Reads the files again and counts the rows and the problems.
 
 Run from the project folder:  python scripts/generate_data.py
@@ -30,7 +30,7 @@ from pathlib import Path
 # ---------------------------------------------------------------
 
 SEED = 42  # the same seed gives the same "random" data every time
-OUTPUT_FOLDER = Path(__file__).resolve().parent.parent / "data" / "raw"
+OUTPUT_FOLDER = Path(__file__).resolve().parent.parent / "data"
 
 CUSTOMER_COUNT = 2000
 CUSTOMERS_WITHOUT_ORDERS = 300  # 15% of customers

@@ -1,12 +1,12 @@
 -- E-commerce Sales Analysis (fictional company)
--- 03_load_staging_data.sql: loads the 6 raw CSV files into the staging tables.
--- Run 02_create_staging_tables.sql first.
+-- 02_load_staging_data.sql: loads the 6 raw CSV files into the staging tables.
+-- Run 01_create_tables.sql first.
 --
 -- Before running:
 --   * LOAD DATA needs a fixed path. Replace C:/path/to/ with your own folder,
---     and use forward slashes. Keep your edited copy in sql/local/, which git ignores.
+--     and use forward slashes. Save your copy as sql/local_load.sql, which git ignores.
 --   * local_infile must be allowed on the server and in the Workbench connection.
---     See docs/04_data_loading.md.
+--     See docs/03_data_loading.md.
 --
 -- Each staging table is emptied first, so running this again does not double the data.
 -- TRUNCATE is used only on stg_ tables, never on the final tables.
@@ -17,7 +17,7 @@ USE ecommerce_sales;
 -- 1. customers
 TRUNCATE TABLE stg_customers;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/customers.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/customers.csv'
 INTO TABLE stg_customers
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -30,7 +30,7 @@ SHOW WARNINGS;
 -- 2. categories
 TRUNCATE TABLE stg_categories;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/categories.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/categories.csv'
 INTO TABLE stg_categories
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -43,7 +43,7 @@ SHOW WARNINGS;
 -- 3. products
 TRUNCATE TABLE stg_products;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/products.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/products.csv'
 INTO TABLE stg_products
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -56,7 +56,7 @@ SHOW WARNINGS;
 -- 4. orders
 TRUNCATE TABLE stg_orders;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/orders.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/orders.csv'
 INTO TABLE stg_orders
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -69,7 +69,7 @@ SHOW WARNINGS;
 -- 5. order_items
 TRUNCATE TABLE stg_order_items;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/order_items.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/order_items.csv'
 INTO TABLE stg_order_items
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
@@ -82,7 +82,7 @@ SHOW WARNINGS;
 -- 6. payments
 TRUNCATE TABLE stg_payments;
 
-LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/raw/payments.csv'
+LOAD DATA LOCAL INFILE 'C:/path/to/ecommerce-sales-analysis/data/payments.csv'
 INTO TABLE stg_payments
 CHARACTER SET utf8mb4
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
