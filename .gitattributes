@@ -1,3 +1,7 @@
 # Keep "\n" line endings in CSV files, because the MySQL import expects them.
 # Without this rule, git on Windows could change them to "\r\n".
 *.csv text eol=lf
+
+# Shell scripts need "\n" on Linux and macOS. Batch files need "\r\n" on Windows.
+*.sh text eol=lf
+*.bat text eol=crlf

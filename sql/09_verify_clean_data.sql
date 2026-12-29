@@ -344,7 +344,7 @@ SELECT
 FROM delivered;
 
 -- ---------------------------------------------------------------
--- Result 8: the staging tables have not changed since Objective 4
+-- Result 8: the staging tables have not changed since the data was loaded
 -- Expected values come from 04_verify_load.sql.
 -- ---------------------------------------------------------------
 WITH staging_checks AS (

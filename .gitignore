@@ -34,3 +34,9 @@ docs/ecommerce_sales_model.mwb
 
 # Local copies of scripts that contain a personal folder path
 sql/local/
+
+# Python environment and tool caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

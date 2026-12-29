@@ -4,7 +4,7 @@
 --
 -- Every total is calculated again from the tables. Totals are compared before
 -- rounding, so no rounding difference is expected.
--- Fixed expected values: 5495.18, 5510.42 and 129617.15 come from Objective 5.
+-- Fixed expected values: 5495.18, 5510.42 and 129617.15 come from the cleaning step (script 09).
 -- 10000, 24, 5 and 0 come from the dataset design.
 
 USE ecommerce_sales;
@@ -94,8 +94,8 @@ checks AS (
     UNION ALL SELECT 9, 'Orders by month = delivered orders',
         (SELECT delivered_orders FROM totals), (SELECT SUM(delivered_orders) FROM by_month)
 
-    -- The results agree with Objective 5
-    UNION ALL SELECT 10, 'AOV = value from Objective 5', 5495.18,
+    -- The results agree with the cleaning step
+    UNION ALL SELECT 10, 'AOV = value from the cleaning step', 5495.18,
         (SELECT ROUND(revenue / delivered_orders, 2) FROM totals)
     UNION ALL SELECT 11, 'AOV with the rejected delivered lines added back', 5510.42,
         (SELECT ROUND((revenue + 129617.15) / delivered_orders, 2) FROM totals)

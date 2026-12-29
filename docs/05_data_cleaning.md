@@ -135,18 +135,4 @@ Pending and Failed payments have no payment date. This is correct, not a problem
 
 ## 6. How to Run Everything Again
 
-Run the scripts in this order. All SQL is run in MySQL Workbench.
-
-| Step | Script | Notes |
-|---|---|---|
-| 1 | `scripts/generate_data.py` | Only needed if the CSV files are missing |
-| 2 | `sql/00_create_database.sql` | |
-| 3 | `sql/01_create_tables.sql` | Once only |
-| 4 | `sql/02_create_staging_tables.sql` | |
-| 5 | Local copy of `sql/03_load_staging_data.sql` | See [04_data_loading.md](04_data_loading.md) |
-| 6 | `sql/04_verify_load.sql` | Its result 5 passes only while the final tables are empty |
-| 7 | `sql/05_profile_staging_data.sql` | Read-only |
-| 8 | `sql/06_update_payment_method_rule.sql` | Once only. It stops if `payments` has rows |
-| 9 | `sql/07_clean_data.sql` | Safe to run again |
-| 10 | `sql/08_load_final_tables.sql` | Safe to run again. If it fails, run `ROLLBACK;` |
-| 11 | `sql/09_verify_clean_data.sql` | Read-only. Every check should say PASS |
+The full run order, with notes for each script, is in [08_reuse_and_performance.md](08_reuse_and_performance.md#5-how-to-run-the-full-project-again).

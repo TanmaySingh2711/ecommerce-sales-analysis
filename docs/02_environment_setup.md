@@ -33,7 +33,7 @@ The version will match the installed server. The script is safe to run again bec
 
 ## Folder structure
 
-The folders are described in the [README](../README.md#project-structure). Git does not track empty folders, so a small `.gitkeep` file was used to keep them in the repository.
+The folders are described in the [README](../README.md#project-structure).
 
 ## Troubleshooting
 

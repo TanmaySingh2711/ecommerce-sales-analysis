@@ -34,7 +34,9 @@ More results are in [Screenshots](#screenshots).
 - [Screenshots](#screenshots)
 - [Limitations](#limitations)
 - [Documentation](#documentation)
+- [Tests](#tests)
 - [Contributing](#contributing)
+- [License](#license)
 - [Author](#author)
 
 ## Overview
@@ -75,6 +77,7 @@ Even with clean data, the store has no clear view of which products, cities and 
 - **Reusable views:** 5 views for sales, months, categories, products and customers.
 - **Sales report procedure:** returns a summary and the top 5 products for a chosen period.
 - **Verification scripts:** compare the results with expected values and show PASS or FAIL.
+- **One-command setup:** builds the whole database and stops if any check fails.
 
 ## Tech Stack
 
@@ -82,7 +85,9 @@ Even with clean data, the store has no clear view of which products, cities and 
 |---|---|
 | MySQL 8.0 | Database, cleaning and analysis |
 | MySQL Workbench 8.0 | Running the scripts and viewing results |
-| Python 3 | Generating the CSV files, with the standard library only |
+| Python 3 | Generating the CSV files and running the setup, with the standard library only |
+| pytest and ruff | Testing and checking the Python code |
+| GitHub Actions | Building and checking the project after every push to `main` |
 
 The SQL includes joins, subqueries, CTEs, window functions, transactions, constraints, views, a stored procedure and an index test.
 
@@ -134,13 +139,20 @@ ecommerce-sales-analysis/
 ├── docs/                      Design, cleaning rules, results and insights
 ├── images/                    ER diagram and result screenshots
 ├── scripts/
-│   └── generate_data.py       Creates the CSV files
+│   ├── generate_data.py       Creates the CSV files
+│   └── setup_database.py      Runs all SQL scripts and reads their checks
 ├── sql/
 │   ├── 00 to 02               Create the database and tables
 │   ├── 03 to 05               Load and inspect the raw data
 │   ├── 06 to 09               Clean, store and check the data
 │   ├── 10 to 15               Answer and check the 15 questions
 │   └── 16 to 19               Views, procedure, index test and final checks
+├── tests/                     Tests for the two Python scripts
+├── .github/workflows/ci.yml   Automatic checks on GitHub
+├── setup.bat, setup.sh        Start the setup on Windows, or on Linux and macOS
+├── pyproject.toml             Settings for ruff and pytest
+├── requirements-dev.txt       Tools for development
+├── LICENSE
 ├── CLAUDE.md                  Rules for the AI assistant used in this project
 └── README.md
 ```
@@ -148,11 +160,11 @@ ecommerce-sales-analysis/
 ## Requirements
 
 - MySQL Server 8.0 (tested with 8.0.46)
-- MySQL Workbench 8.0
+- MySQL Workbench 8.0, to run the queries and see the results
 - A MySQL user who can create databases and change `local_infile`
-- Python 3, only if you want to generate the CSV files again
+- Python 3.9 or newer, for the one-command setup and the data generator
 
-No Python packages are needed.
+No Python packages are needed to use the project.
 
 ## Installation
 
@@ -172,7 +184,7 @@ This replaces the files in `data/raw/`.
 
 The project has no `.env` file and stores no passwords. You enter your MySQL password only in Workbench.
 
-Two things need to be set before you load the data:
+The one-command setup needs no configuration. If you run the scripts by hand in Workbench, set two things before you load the data:
 
 1. **File path.** Copy `sql/03_load_staging_data.sql` into a new folder named `sql/local/`. In your copy, replace every `C:/path/to/` with the location of your project folder. Use forward slashes. Git ignores `sql/local/`, so your path stays private.
 
@@ -192,7 +204,35 @@ SET GLOBAL local_infile = 0;
 
 ## How to Run
 
-Open each script in Workbench with **File > Open SQL Script** and press **Ctrl+Shift+Enter**. Run them in this order on a new database.
+### Option 1: one command
+
+Run this from the project folder.
+
+Windows:
+
+```bat
+setup.bat
+```
+
+Linux or macOS:
+
+```bash
+bash setup.sh
+```
+
+It asks for your MySQL password and does not save it. Then it runs all 20 scripts, reads the 215 checks and stops at the first problem.
+
+It never changes an existing database. If `ecommerce_sales` is already there, build a second copy under another name:
+
+```bat
+setup.bat --database ecommerce_copy
+```
+
+Use `--help` to see the options for the server, port and user.
+
+### Option 2: step by step in Workbench
+
+Open each script with **File > Open SQL Script** and press **Ctrl+Shift+Enter**. Run them in this order on a new database.
 
 | Step | Scripts | What happens |
 |---:|---|---|
@@ -348,7 +388,6 @@ See [insights and recommendations](docs/09_insights_and_recommendations.md) for 
 - December 2025 looks lower than it should, because some late orders were not delivered yet.
 - The 40 rejected order lines lower revenue by INR 129,617.15.
 - The segment rules are a choice. Other rules would move customers between groups.
-- The scripts are run by hand in Workbench. There is no single command that runs everything.
 - The verification scripts contain expected values for this dataset. If you change the generator settings, update them too.
 
 ## Documentation
@@ -365,15 +404,33 @@ See [insights and recommendations](docs/09_insights_and_recommendations.md) for 
 | [Reuse and performance](docs/08_reuse_and_performance.md) | Views, procedure and index test |
 | [Insights and recommendations](docs/09_insights_and_recommendations.md) | Findings and suggested actions |
 
+## Tests
+
+Install the tools and run the same Python checks as GitHub:
+
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check .
+python -m pytest
+```
+
+The tests prove that the generator still creates exactly the same CSV files and that the setup notices failed or missing checks.
+
+On GitHub, a second job builds the whole database on a new MySQL 8.0 server. It fails if any SQL check fails. It also removes one row from the data on purpose, to prove that wrong data is refused.
+
 ## Contributing
 
 1. Fork the repository.
 2. Create a branch for your change.
-3. Make the change and run the verification scripts it affects.
+3. Make the change and run the tests. If you changed the SQL, build a copy of the database too.
 4. Commit your work with a short, clear message.
 5. Open a pull request and explain what you changed.
 
 Please do not commit passwords or personal file paths.
+
+## License
+
+This project uses the [MIT License](LICENSE).
 
 ## Author
 

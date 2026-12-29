@@ -3,7 +3,7 @@
 -- Read-only. It returns 1 result with 18 checks.
 --
 -- Totals are compared before rounding. Growth percentages are compared at 2 decimals.
--- Fixed expected values: 46731004.20 and 1607 come from Objective 6.
+-- Fixed expected values: 46731004.20 and 1607 come from script 10.
 -- 2000 customers and 8 categories come from the cleaned data.
 
 USE ecommerce_sales;

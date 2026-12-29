@@ -4,7 +4,7 @@ The company, customers and sales are all made up.
 
 What the script does:
 1. Builds clean base data and checks it against the rules in 01_create_tables.sql.
-2. Adds a small, exact number of data problems to clean up in Objective 5.
+2. Adds a small, exact number of data problems for the cleaning step.
 3. Writes 6 CSV files to data/raw/.
 4. Reads the files again and counts the rows and the problems.
 

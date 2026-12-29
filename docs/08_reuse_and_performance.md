@@ -186,7 +186,7 @@ Test 1 reads 576 rows instead of 10,000, and MySQL chose the index without a hin
 
 ## 5. How to Run the Full Project Again
 
-Run the scripts in this order. All SQL is run in MySQL Workbench.
+`setup.bat` or `setup.sh` runs all SQL scripts in this order with one command, see the [README](../README.md#how-to-run). To run them by hand, use MySQL Workbench:
 
 | Step | Script | Notes |
 |---|---|---|

@@ -315,45 +315,9 @@ erDiagram
 
 ---
 
-## 5. Design Check
+## 5. Traps to Avoid
 
-This checks that the design holds the columns each question needs. It was written before the analysis. The answers are in [06_analysis_results.md](06_analysis_results.md) and [07_advanced_analysis_results.md](07_advanced_analysis_results.md).
-
-**Revenue columns** = `order_items.quantity`, `order_items.unit_price`, `order_items.discount_amount`, with `orders.order_status` used to keep delivered orders. `order_items` joins to `orders` on `order_id`.
-
-### Business questions
-
-| Question number | Business question | Tables | Columns used | Can it be answered? |
-|---|---|---|---|---|
-| 1 | Total revenue, orders and purchasing customers | orders, order_items | Revenue columns, order_id, customer_id | Yes |
-| 2 | Revenue by category | orders, order_items, products, categories | Revenue columns, product_id, category_id, category_name | Yes |
-| 3 | Top 10 products by revenue | orders, order_items, products | Revenue columns, product_id, product_name | Yes |
-| 4 | Revenue by city | customers, orders, order_items | Revenue columns, customer_id, city, state | Yes |
-| 5 | Orders and revenue by payment method | payments, orders, order_items | Revenue columns, order_id, payment_method | Yes |
-| 6 | Monthly revenue and order count | orders, order_items | Revenue columns, order_id, order_date | Yes |
-| 7 | Average order value, overall and by month | orders, order_items | Revenue columns, order_id, order_date | Yes |
-| 8 | Cancellation and return rate, overall and by category | orders, order_items, products, categories | order_id, order_status, product_id, category_id, category_name | Yes |
-| 9 | Products never sold | products, order_items, orders | product_id, product_name, order_id, order_status | Yes |
-| 10 | Customers who spend more than average | customers, orders, order_items | Revenue columns, customer_id, first_name, last_name | Yes |
-| 11 | Month-over-month revenue growth | orders, order_items | Revenue columns, order_date | Yes |
-| 12 | Top 3 products in each category | orders, order_items, products, categories | Revenue columns, product_id, product_name, category_id, category_name | Yes |
-| 13 | Repeat customers and their revenue share | orders, order_items | Revenue columns, order_id, customer_id | Yes |
-| 14 | Cumulative revenue by month | orders, order_items | Revenue columns, order_date | Yes |
-| 15 | RFM segmentation | customers, orders, order_items | Revenue columns, customer_id, first_name, last_name, order_id, order_date | Yes |
-
-### KPIs
-
-| KPI | Tables | Columns used | Can it be calculated? |
-|---|---|---|---|
-| Total Revenue | orders, order_items | Revenue columns | Yes |
-| Total Orders | orders | order_id, order_status | Yes |
-| Purchasing Customers | orders | customer_id, order_status | Yes |
-| Average Order Value | orders, order_items | Revenue columns, order_id | Yes |
-| Repeat Customer Rate | orders | customer_id, order_id, order_status | Yes |
-| Month-over-Month Growth | orders, order_items | Revenue columns, order_date | Yes |
-| Cancellation/Return Rate | orders | order_id, order_status | Yes |
-
-### Traps to avoid
+The queries behind the [15 business questions](01_project_definition.md) must avoid these mistakes:
 
 - **Do not add up category counts in question 8.** One order can contain several categories and is counted once in each, so the total would be higher than the real number of orders.
 - **Never sum `payment_amount` after joining `payments` to `order_items`.** The join repeats the payment amount for every item in the order, so the total would be too high.

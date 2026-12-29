@@ -8,7 +8,7 @@
 --     loaded, counted and corrected later.
 --   * There are no FOREIGN KEY, UNIQUE or CHECK rules, so no row is rejected.
 --   * load_row_id numbers the rows. It is the only way to tell exact duplicates apart.
--- The strict final tables are filled from here after cleaning (Objective 5).
+-- The strict final tables are filled from here after cleaning.
 
 USE ecommerce_sales;
 
