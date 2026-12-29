@@ -14,10 +14,10 @@ This document explains where the data comes from, how it is loaded into MySQL an
 flowchart LR
     A[Python generator] --> B[6 raw CSV files]
     B -->|LOAD DATA| C[6 staging tables]
-    C -.->|Objective 5: cleaning| D[6 final tables]
+    C -.->|Cleaning| D[6 final tables]
 ```
 
-The final tables are created in this objective but stay **empty** until the data is cleaned.
+The final tables stay **empty** until the data is cleaned.
 
 ### Why we use staging tables
 
@@ -95,9 +95,9 @@ Do not open and save the CSV files in Excel. Excel can change dates and line end
 
 These problems were added on purpose, so there is something real to clean. No row has more than one problem. Categories and products are clean.
 
-These were the plans before cleaning. The final rules are in [05_data_cleaning.md](05_data_cleaning.md).
+The rules and results are described in [05_data_cleaning.md](05_data_cleaning.md).
 
-| Problem | Table | Column | Exact count | Planned fix in Objective 5 |
+| Problem | Table | Column | Exact count | Fix |
 |---|---|---|---:|---|
 | Exact duplicate rows | customers | All | 30 | Keep the row with the lowest `load_row_id` |
 | Missing city | customers | city | 40 | Store as `Unknown`. A state can have several cities, so we do not guess |
@@ -121,7 +121,7 @@ These were the plans before cleaning. The final rules are in [05_data_cleaning.m
 **Counting rules**
 
 - For duplicates, only the extra copies are counted, not the original row.
-- An empty CSV field is loaded as an empty string (`''`), not NULL. Cleaning will convert it where needed.
+- An empty CSV field is loaded as an empty string (`''`), not NULL. Cleaning converted it where needed.
 - With a quantity of 0 or below, almost any discount is larger than the line value. These rows are counted only under quantity.
 
 ---

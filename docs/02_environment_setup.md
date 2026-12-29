@@ -33,26 +33,7 @@ The version will match the installed server. The script is safe to run again bec
 
 ## Folder structure
 
-```text
-ecommerce-sales-analysis/
-├── .claude/
-│   └── settings.json
-├── data/
-│   └── raw/
-│       └── .gitkeep
-├── docs/
-│   ├── 01_project_definition.md
-│   └── 02_environment_setup.md
-├── images/
-│   └── .gitkeep
-├── sql/
-│   └── 00_create_database.sql
-├── .gitignore
-├── CLAUDE.md
-└── README.md
-```
-
-Git does not track empty folders, so a small `.gitkeep` file keeps them in the repository.
+The folders are described in the [README](../README.md#folder-structure). Git does not track empty folders, so a small `.gitkeep` file was used to keep them in the repository.
 
 ## Troubleshooting
 

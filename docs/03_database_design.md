@@ -1,6 +1,6 @@
 # Database Design
 
-This document explains the design of the `ecommerce_sales` database (MySQL 8.0). The company is fictional, and all customer data will be synthetic.
+This document explains the design of the `ecommerce_sales` database (MySQL 8.0). The company is fictional, and all customer data is synthetic.
 
 ---
 
@@ -57,7 +57,7 @@ Normalisation means organising data so that each fact is stored in the right pla
 
 ### Known limits of this structure
 
-- Foreign keys cannot force every order to have at least one item. This will be checked with a query after loading.
+- Foreign keys cannot force every order to have at least one item. A query in [09_verify_clean_data.sql](../sql/09_verify_clean_data.sql) checked this and found no order without items.
 - An order may have no payment record. Payment analysis must check for these orders so that they are not silently left out.
 - Only the current order status is stored, not its history. The database cannot show when an order was shipped, delivered or returned.
 
@@ -211,7 +211,7 @@ The first version of `chk_payments_payment_method` did not allow `Unknown`. Prof
 - MySQL always names a primary key `PRIMARY`, so primary keys have no custom name.
 - `AUTO_INCREMENT` creates an ID only when none is supplied. CSV files can still provide their own IDs.
 - InnoDB creates an index for a foreign key when a suitable one is missing. Here that applies to `products.category_id`, `orders.customer_id` and `order_items.product_id`. The unique constraints already cover `order_items.order_id` and `payments.order_id`. One performance index was added later, see below.
-- The collation ignores upper and lower case, so the status checks would also accept `delivered`. Spelling and capital letters will be standardised during cleaning.
+- The collation ignores upper and lower case, so the status checks would also accept `delivered`. Spelling and capital letters were standardised during cleaning.
 
 ### Performance index
 
@@ -223,7 +223,7 @@ The first version of `chk_payments_payment_method` did not allow `Unknown`. Prof
 
 ### Rules to test with queries
 
-A `CHECK` can only look at columns in the same row. It cannot look at other rows or tables, or use the current date. These rules will be tested with queries after loading:
+A `CHECK` can only look at columns in the same row. It cannot look at other rows or tables, or use the current date. These rules were tested with queries during cleaning, see [09_verify_clean_data.sql](../sql/09_verify_clean_data.sql):
 
 1. An order date is not before the customer's signup date.
 2. A payment date is not before the order date.
@@ -233,16 +233,16 @@ A `CHECK` can only look at columns in the same row. It cannot look at other rows
 6. Order and payment statuses make sense together. For example, a returned order should not have a pending payment.
 7. No date is in the future.
 
-### Loading plan
+### How the data was loaded
 
-These final tables are strict, so messy rows from a raw CSV file would be rejected.
+These final tables are strict, so messy rows from a raw CSV file are rejected.
 
 ```text
 Raw CSV files → staging tables (no strict constraints) → cleaning → final tables (strict)
 ```
 
-1. **Data loading:** raw data goes into separate staging tables that accept messy values.
-2. **Data cleaning:** the data is checked, corrected and moved into these final tables.
+1. **Data loading:** raw data went into separate staging tables that accept messy values.
+2. **Data cleaning:** the data was checked, corrected and moved into these final tables.
 
 The staging tables are not part of this script.
 
@@ -317,7 +317,7 @@ erDiagram
 
 ## 5. Design Check
 
-This checks that the design holds the columns each question needs. No queries have been run yet.
+This checks that the design holds the columns each question needs. It was written before the analysis. The answers are in [06_analysis_results.md](06_analysis_results.md) and [07_advanced_analysis_results.md](07_advanced_analysis_results.md).
 
 **Revenue columns** = `order_items.quantity`, `order_items.unit_price`, `order_items.discount_amount`, with `orders.order_status` used to keep delivered orders. `order_items` joins to `orders` on `order_id`.
 

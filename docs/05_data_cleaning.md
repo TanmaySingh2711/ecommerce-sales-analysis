@@ -101,7 +101,7 @@ These are real rows from `cleaning_log`. Square brackets make extra spaces visib
 
 **Effect on later analysis**
 
-- Only the Delivered lines affect revenue. It will be INR 129,617.15 lower than if these lines were kept.
+- Only the Delivered lines affect revenue. It is INR 129,617.15 lower than if these lines were kept.
 - Average order value is 5,495.18 instead of 5,510.42, a difference of INR 15.24.
 - No order lost all of its items, so the number of orders does not change.
 
